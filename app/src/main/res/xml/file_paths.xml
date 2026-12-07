@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 9 及以下直写公共 Download/ 时用 FileProvider 暴露给系统播放器 -->
+    <external-path name="public_download" path="Download/" />
+    <external-files-path name="app_download" path="Download/sv/" />
+</paths>
