@@ -7,10 +7,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.TextUtils
 import android.transition.TransitionManager
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
@@ -77,6 +80,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var llThumbs: LinearLayout
     private lateinit var tvLive: TextView
     private lateinit var tvBackup: TextView
+    private lateinit var llBackup: LinearLayout
     private lateinit var btnMusic: Button
 
     private var output: ResolveOutput? = null
@@ -179,7 +183,8 @@ class MainActivity : AppCompatActivity() {
         btnDownload = findViewById(R.id.btnDownload); btnCopy = findViewById(R.id.btnCopy)
         llLive = findViewById(R.id.llLive)
         tvExtra = findViewById(R.id.tvExtra); hsThumbs = findViewById(R.id.hsThumbs); llThumbs = findViewById(R.id.llThumbs)
-        tvLive = findViewById(R.id.tvLive); tvBackup = findViewById(R.id.tvBackup); btnMusic = findViewById(R.id.btnMusic)
+        tvLive = findViewById(R.id.tvLive); tvBackup = findViewById(R.id.tvBackup)
+        llBackup = findViewById(R.id.llBackup); btnMusic = findViewById(R.id.btnMusic)
     }
 
     private fun currentPlatformKey() = platformKeys.getOrElse(selectedPlatform) { "auto" }
@@ -396,10 +401,45 @@ class MainActivity : AppCompatActivity() {
         } else tvLive.visibility = View.GONE
 
         if (v.backups.isNotEmpty()) {
-            tvBackup.text = "备选直链 ${v.backups.size} 条（点击复制第一条）\n" + v.backups.take(3).joinToString("\n") { it.take(90) }
+            tvBackup.text = "备选直链 ${v.backups.size} 条 · 点任意一条复制完整地址"
             tvBackup.visibility = View.VISIBLE
-            tvBackup.setOnClickListener { copy(v.backups.first()); toast("备选直链已复制") }
-        } else tvBackup.visibility = View.GONE
+            llBackup.visibility = View.VISIBLE
+            // 数量不变时复用行 View，只换文案和点击目标
+            if (llBackup.childCount != v.backups.size) {
+                llBackup.removeAllViews()
+                val ripple = TypedValue()
+                theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
+                val onSurface = MaterialColors.getColor(
+                    this, com.google.android.material.R.attr.colorPrimary, Color.BLACK
+                )
+                repeat(v.backups.size) {
+                    llBackup.addView(TextView(this).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        )
+                        textSize = 11f
+                        typeface = Typeface.MONOSPACE
+                        setTextColor(onSurface)
+                        isClickable = true
+                        isFocusable = true
+                        maxLines = 1
+                        ellipsize = TextUtils.TruncateAt.END
+                        setPadding(dp(10), dp(9), dp(10), dp(9))
+                        if (ripple.resourceId != 0) setBackgroundResource(ripple.resourceId)
+                    })
+                }
+            }
+            v.backups.forEachIndexed { i, u ->
+                val row = llBackup.getChildAt(i) as TextView
+                row.text = "${i + 1}. $u"
+                // 关键：复制的是这一条完整 URL，不是 first()、也不是截断后的显示文本
+                row.setOnClickListener { copy(u); toast("已复制备选直链 ${i + 1}") }
+            }
+        } else {
+            tvBackup.visibility = View.GONE
+            llBackup.visibility = View.GONE
+        }
 
         if (v.musicUrl.isNotEmpty()) { btnMusic.text = "♪ ${v.musicTitle.ifEmpty { "背景音乐" }} · 点击下载"; btnMusic.visibility = View.VISIBLE }
         else btnMusic.visibility = View.GONE
