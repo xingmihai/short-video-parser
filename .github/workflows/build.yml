@@ -96,10 +96,13 @@ jobs:
           branch = os.environ['GITHUB_REF_NAME']
           raw = pathlib.Path('/tmp/compile.log').read_text(errors='replace') if pathlib.Path('/tmp/compile.log').exists() else '(无日志)'
           keys = ['e: ', 'FAILURE', 'What went wrong', 'Execution failed', 'error:', 'Unresolved reference',
-                  'Caused by', '> Task', 'SDK', 'Exception', 'warning:', 'Could not', 'not found', 'A problem occurred']
+                  'Caused by', '> Task', 'SDK', 'Exception', 'warning:', 'Could not', 'not found', 'A problem occurred',
+                  'Plugin [', 'https://', 'Gradle Plugin Portal', 'Maven Central']
           lines = raw.splitlines()
           keep = [l for l in lines if any(k in l for k in keys)] or lines
-          body = ('\n'.join(keep[-1000:]) + '\n\n===== 末尾原文 =====\n' + '\n'.join(lines[-120:]))[-90000:]
+          body = ('===== 头部 =====\n' + '\n'.join(lines[:160]) +
+                  '\n\n===== 关键行 =====\n' + '\n'.join(keep[-1200:]) +
+                  '\n\n===== 末尾原文 =====\n' + '\n'.join(lines[-160:]))[-110000:]
           url = f'https://api.github.com/repos/{repo}/contents/ci-logs/last-compile.log'
           h = {'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
                'Content-Type': 'application/json', 'User-Agent': 'ci-log'}

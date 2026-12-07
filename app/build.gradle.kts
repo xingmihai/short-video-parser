@@ -1,7 +1,6 @@
 // 纯 Android 单模块：不应用 kotlin("multiplatform")，不建 commonMain
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -15,7 +14,12 @@ val hasReleaseKey = ksPath.isNotEmpty() && file(ksPath).exists()
 
 android {
     namespace = "io.github.svparser"
-    compileSdk = 36
+    // AGP 9 的 compileSdk DSL（与 miuix example/android 同写法）
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 0
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.svparser"
@@ -24,8 +28,6 @@ android {
         versionCode = ciVersionCode
         versionName = ciVersionName
     }
-
-    buildFeatures { compose = true }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
