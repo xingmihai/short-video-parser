@@ -2,6 +2,8 @@
 package com.svproxy
 
 import android.net.Uri
+import okhttp3.ConnectionPool
+import okhttp3.Dispatcher
 import okhttp3.FormBody
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -11,7 +13,31 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URL
 import java.net.URLDecoder
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+
+/**
+ * 全局共享的连接池 / 调度器 / IO 线程池。
+ * 解析链里短链 302 → 详情接口 → 原画 302 往往落在同一批域名上，
+ * 共享后 TLS 握手与 TCP 连接可直接复用，也避免每次解析新建线程。
+ * 全 App 只建这一套，不放进任何 Activity。
+ */
+object Net {
+    val connectionPool = ConnectionPool(8, 5, TimeUnit.MINUTES)
+    val dispatcher = Dispatcher().apply {
+        maxRequests = 24
+        maxRequestsPerHost = 10
+    }
+    val io = Executors.newFixedThreadPool(8) { r -> Thread(r, "sv-io").apply { isDaemon = true } }
+
+    fun builder(): OkHttpClient.Builder = OkHttpClient.Builder()
+        .connectionPool(connectionPool)
+        .dispatcher(dispatcher)
+        .retryOnConnectionFailure(true)
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(25, TimeUnit.SECONDS)
+        .writeTimeout(25, TimeUnit.SECONDS)
+}
 
 /** 统一网络层：纯 OkHttp，无 JS 引擎 / WebView */
 object Http {
@@ -22,8 +48,7 @@ object Http {
         val ok get() = code in 200..299
         fun header(n: String): String? = headers.entries.firstOrNull { it.key.equals(n, true) }?.value
     }
-    private fun base() = OkHttpClient.Builder().retryOnConnectionFailure(true)
-        .connectTimeout(15, TimeUnit.SECONDS).readTimeout(25, TimeUnit.SECONDS).writeTimeout(25, TimeUnit.SECONDS)
+    private fun base() = Net.builder()
     private val follow = base().followRedirects(true).followSslRedirects(true).build()
     private val manual = base().followRedirects(false).followSslRedirects(false).build()
     private fun Request.Builder.h(h: Map<String, String>): Request.Builder { h.forEach { (k, v) -> if (v.isNotEmpty()) header(k, v) }; return this }

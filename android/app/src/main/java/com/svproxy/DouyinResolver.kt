@@ -3,7 +3,6 @@
 package com.svproxy
 
 import android.net.Uri
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
@@ -14,7 +13,6 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.Callable
-import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.math.round
 
@@ -123,9 +121,7 @@ object DouyinResolver {
     private val PLATFORM_HOSTS = setOf("www.douyin.com", "www.iesdouyin.com")
     private val V26_HOST_RE = Regex("://[^/]+")
 
-    private fun baseBuilder() = OkHttpClient.Builder()
-        .retryOnConnectionFailure(true)
-        .connectTimeout(15, TimeUnit.SECONDS)
+    private fun baseBuilder() = Net.builder()
         .readTimeout(20, TimeUnit.SECONDS)
         .writeTimeout(20, TimeUnit.SECONDS)
 
@@ -302,15 +298,13 @@ object DouyinResolver {
     private fun resolveVidBatch(vids: List<String?>): Map<String, String> {
         val limited = vids.filterNotNull().distinct().take(30)
         if (limited.isEmpty()) return emptyMap()
-        val pool = Executors.newFixedThreadPool(minOf(8, limited.size))
-        return try {
-            val futures = limited.map { v ->
-                pool.submit(Callable { v to (resolveOriginalVideoUrl(v) ?: "") })
-            }
-            futures.mapNotNull { it.get() }.toMap()
-        } finally {
-            pool.shutdown()
+        // 用 Net.io 共享池：实况动图多的作品不必每次解析都新建 8 个线程再销毁
+        val futures = limited.map { v ->
+            Net.io.submit(Callable { v to (resolveOriginalVideoUrl(v) ?: "") })
         }
+        return futures.mapNotNull {
+            try { it.get() } catch (e: Exception) { null }
+        }.toMap()
     }
 
     // ---------------- 媒体信息提取 ----------------
@@ -578,21 +572,6 @@ object DouyinResolver {
             music = music,
             videoId = videoId,
         )
-    }
-
-    private fun probeVideoSize(url: String): Long {
-        if (url.isEmpty()) return 0
-        val req = Request.Builder().url(url).head().header("User-Agent", DEFAULT_UA).build()
-        return try {
-            followClient.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) return@use 0
-                val ct = resp.header("Content-Type")?.lowercase(Locale.ROOT) ?: ""
-                if (!ct.contains("video") && !ct.contains("octet-stream")) return@use 0
-                resp.header("Content-Length")?.toLongOrNull()?.takeIf { it > 0 } ?: 0
-            }
-        } catch (e: Exception) {
-            0
-        }
     }
 
     // ---------------- 纯字符串工具 ----------------

@@ -348,34 +348,45 @@ class MainActivity : AppCompatActivity() {
         btnCopy.visibility = if (hasUrl) View.VISIBLE else View.GONE
         btnCopy.text = if (v.type == "live") "复制动图视频直链" else "复制直链"
 
-        llLive.removeAllViews()
-        if (v.liveVideos.isNotEmpty()) {
-            llLive.visibility = View.VISIBLE
-            v.liveVideos.forEachIndexed { i, u ->
-                val b = MaterialButton(this).apply {
-                    text = "动图 ${i + 1} · 下载视频"
+        // 数量不变时复用已有 View，切换结果不必反复 inflate / measure
+        if (llLive.childCount != v.liveVideos.size) {
+            llLive.removeAllViews()
+            repeat(v.liveVideos.size) {
+                llLive.addView(MaterialButton(this).apply {
                     textSize = 12f
                     isAllCaps = false
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                     ).apply { topMargin = dp(4) }
-                    setOnClickListener { requestDownload { download(v, u, "video/mp4", "_live_${i + 1}") } }
-                }
-                llLive.addView(b)
+                })
+            }
+        }
+        if (v.liveVideos.isNotEmpty()) {
+            llLive.visibility = View.VISIBLE
+            v.liveVideos.forEachIndexed { i, u ->
+                val b = llLive.getChildAt(i) as MaterialButton
+                b.text = "动图 ${i + 1} · 下载视频"
+                b.setOnClickListener { requestDownload { download(v, u, "video/mp4", "_live_${i + 1}") } }
             }
         } else llLive.visibility = View.GONE
 
-        llThumbs.removeAllViews()
+        if (llThumbs.childCount != v.images.size) {
+            llThumbs.removeAllViews()
+            repeat(v.images.size) {
+                llThumbs.addView(ImageView(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(dp(76), dp(100)).apply { marginEnd = dp(8) }
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    setBackgroundColor(0xFF000000.toInt())
+                })
+            }
+        }
         if (v.images.isNotEmpty()) {
             hsThumbs.visibility = View.VISIBLE
             v.images.forEachIndexed { i, u ->
-                val iv = ImageView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(dp(76), dp(100)).apply { marginEnd = dp(8) }
-                    scaleType = ImageView.ScaleType.CENTER_CROP; setBackgroundColor(0xFF000000.toInt())
-                    setOnClickListener { requestDownload { download(v, u, "image/jpeg", "_img_${i + 1}") } }
-                }
-                llThumbs.addView(iv)
+                val iv = llThumbs.getChildAt(i) as ImageView
+                iv.setImageBitmap(null)
+                iv.setOnClickListener { requestDownload { download(v, u, "image/jpeg", "_img_${i + 1}") } }
             }
         } else hsThumbs.visibility = View.GONE
 
@@ -402,6 +413,8 @@ class MainActivity : AppCompatActivity() {
     /** 结果卡先出文本，封面 / 缩略图 / 大小异步补；切换结果时丢弃旧回调 */
     private fun loadAssets(v: Media) {
         val seq = ++assetSeq
+        // 切换结果时旧图请求还在跑就取消，不再让它们抢占带宽和解码线程
+        MediaKit.cancelImageCalls()
         val ref = MediaKit.refererFor(v.platform)
         val pending = (if (v.cover.isNotEmpty()) 1 else 0) + v.images.size
         if (pending > 0) {
@@ -419,10 +432,14 @@ class MainActivity : AppCompatActivity() {
             // 延后一帧，先把结果卡绘制出来
             contentRoot.post {
                 if (seq != assetSeq) return@post
-                if (v.cover.isNotEmpty()) MediaKit.loadImage(v.cover, ref, ivCover) { done() }
+                val cw = if (ivCover.width > 0) ivCover.width else dp(360)
+                val ch = if (ivCover.height > 0) ivCover.height else dp(200)
+                if (v.cover.isNotEmpty()) {
+                    MediaKit.loadImage(v.cover, ref, ivCover, cw, ch) { done() }
+                }
                 v.images.forEachIndexed { i, u ->
                     val iv = llThumbs.getChildAt(i) as? ImageView
-                    if (iv != null) MediaKit.loadImage(u, ref, iv) { done() } else done()
+                    if (iv != null) MediaKit.loadImage(u, ref, iv, dp(76), dp(100)) { done() } else done()
                 }
             }
         } else tvAssetsLoading.visibility = View.GONE
@@ -515,5 +532,9 @@ class MainActivity : AppCompatActivity() {
     }
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
-    override fun onDestroy() { super.onDestroy(); worker.shutdownNow() }
+    override fun onDestroy() {
+        super.onDestroy()
+        MediaKit.cancelImageCalls()
+        worker.shutdownNow()
+    }
 }
