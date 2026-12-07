@@ -17,7 +17,7 @@ import javax.crypto.spec.SecretKeySpec
  *  - api/weibo.php / weibo_v.php      component 接口
  *  - api/toutiao.php / ppxia.php / pipigx.php / zuiyou.php
  *  - api/douyin-home/DouyinHomeParser.php（需登录 Cookie）
- *  - api/doubao/*、api/jimengai/JimengParser.php、api/wyy.py（eapi AES-ECB）
+ *  - api/doubao/ 目录、api/jimengai/JimengParser.php、api/wyy.py（eapi AES-ECB）
  * 输出统一遵循 docs/视频解析统一JSON格式3.0.md 的 16 字段契约。
  */
 
@@ -236,7 +236,7 @@ object Parser {
             }
         }
         if (videoUrl.isEmpty()) {
-            videoUrl = Regex(""""photoUrl"\s*:\s*"(https?:[^"]+)"""").find(html)?.groupValues?.get(1).orEmpty()
+            videoUrl = Regex(""""photoUrl"\s*:\s*"(https?:[^"]+)""").find(html)?.groupValues?.get(1).orEmpty()
         }
         if (videoUrl.isEmpty() && images.isEmpty()) return ResolveResponse.err(404, "快手页面未找到媒体地址（接口可能已改版）")
         val type = if (videoUrl.isEmpty()) "image" else "video"
@@ -293,10 +293,10 @@ object Parser {
             }.orEmpty()
         }
         if (videoUrl.isEmpty()) {
-            videoUrl = Regex(""""masterUrl"\s*:\s*"(https?:[^"]+)"""").find(html)?.groupValues?.get(1).orEmpty()
+            videoUrl = Regex(""""masterUrl"\s*:\s*"(https?:[^"]+)""").find(html)?.groupValues?.get(1).orEmpty()
         }
         if (images.isEmpty() && videoUrl.isEmpty()) {
-            Regex(""""urlDefault"\s*:\s*"(https?:[^"]+)"""").findAll(html).forEach { images.add(https(it.groupValues[1])) }
+            Regex(""""urlDefault"\s*:\s*"(https?:[^"]+)""").findAll(html).forEach { images.add(https(it.groupValues[1])) }
         }
         if (images.isEmpty() && videoUrl.isEmpty()) return ResolveResponse.err(404, "小红书页面未找到媒体地址")
         val type = when {
@@ -392,7 +392,7 @@ object Parser {
         val oid = Regex("""(\d{8,20})""").find(url)?.groupValues?.get(1)
             ?: return ResolveResponse.err(404, "无法提取微博 oid")
         val html = Net.get("https://weibo.com/tv/show/$oid", mapOf("Referer" to "https://weibo.com/")).body
-        val u = Regex("""(?:stream_url_hd|stream_url|playback_url)"?\s*[:=]\s*"(https?:[^"]+)"""").find(html)?.groupValues?.get(1).orEmpty()
+        val u = Regex("""(?:stream_url_hd|stream_url|playback_url)"?\s*[:=]\s*"(https?:[^"]+)""").find(html)?.groupValues?.get(1).orEmpty()
         if (u.isEmpty()) return ResolveResponse.err(404, "微博爬虫版未找到视频地址")
         return ResolveResponse.ok(MediaData(type = "video", title = "微博视频", url = https(u)))
     }
@@ -408,10 +408,10 @@ object Parser {
                 ?.let { java.net.URLDecoder.decode(it, "UTF-8") }
         }.getOrNull()
         val state = render?.let { jsonOf(it) }
-        val videoUrl = Regex("""(?:video_list|main_url|url)\s*["':]+\s*"(https?:[^"]+\.mp4[^"]*)"""").find(html)?.groupValues?.get(1)
-            .orEmpty().ifEmpty { Regex(""""main_url"\s*:\s*"([^"]+)"""").find(html)?.groupValues?.get(1).orEmpty() }
+        val videoUrl = Regex("""(?:video_list|main_url|url)\s*["':]+\s*"(https?:[^"]+\.mp4[^"]*)""").find(html)?.groupValues?.get(1)
+            .orEmpty().ifEmpty { Regex(""""main_url"\s*:\s*"([^"]+)""").find(html)?.groupValues?.get(1).orEmpty() }
         if (videoUrl.isEmpty() && state == null) return ResolveResponse.err(404, "头条页面未找到视频地址")
-        val title = state?.let { Regex(""""title"\s*:\s*"([^"]+)"""").find(it.toString())?.groupValues?.get(1) }.orEmpty()
+        val title = state?.let { Regex(""""title"\s*:\s*"([^"]+)""").find(it.toString())?.groupValues?.get(1) }.orEmpty()
         return ResolveResponse.ok(
             MediaData(type = "video", title = title, url = https(videoUrl.replace("\\u002F", "/")))
         )
@@ -426,9 +426,9 @@ object Parser {
         val r = jsonOf(Net.get(api, mapOf("Referer" to "https://h5.pipix.com/")).body)
             ?: return ResolveResponse.err(500, "皮皮虾接口返回格式不正确")
         val s = r.toString()
-        val video = Regex(""""(?:video_url|url|play_url)"\s*:\s*"(https?:[^"]+\.mp4[^"]*)"""").find(s)?.groupValues?.get(1).orEmpty()
-        val imgs = Regex(""""(?:image_url|imgurl)"\s*:\s*"(https?:[^"]+)"""").findAll(s).map { https(it.groupValues[1]) }.toList()
-        val title = Regex(""""title"\s*:\s*"([^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
+        val video = Regex(""""(?:video_url|url|play_url)"\s*:\s*"(https?:[^"]+\.mp4[^"]*)""").find(s)?.groupValues?.get(1).orEmpty()
+        val imgs = Regex(""""(?:image_url|imgurl)"\s*:\s*"(https?:[^"]+)""").findAll(s).map { https(it.groupValues[1]) }.toList()
+        val title = Regex(""""title"\s*:\s*"([^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
         if (video.isEmpty() && imgs.isEmpty()) return ResolveResponse.err(404, "皮皮虾未找到媒体地址")
         return ResolveResponse.ok(
             MediaData(
@@ -450,8 +450,8 @@ object Parser {
             ).body
         ) ?: return ResolveResponse.err(500, "皮皮搞笑接口返回格式不正确")
         val s = r.toString()
-        val video = Regex(""""(?:url|video_url|play_url)"\s*:\s*"(https?:[^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
-        val title = Regex(""""title"\s*:\s*"([^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
+        val video = Regex(""""(?:url|video_url|play_url)"\s*:\s*"(https?:[^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
+        val title = Regex(""""title"\s*:\s*"([^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
         if (video.isEmpty()) return ResolveResponse.err(404, "皮皮搞笑未找到视频地址")
         return ResolveResponse.ok(MediaData(type = "video", title = title, url = https(video)))
     }
@@ -469,8 +469,8 @@ object Parser {
             ).body
         ) ?: return ResolveResponse.err(500, "最右接口返回格式不正确")
         val s = r.toString()
-        val video = Regex(""""(?:url|video_url|h_av|play_url)"\s*:\s*"(https?:[^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
-        val title = Regex(""""title"\s*:\s*"([^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
+        val video = Regex(""""(?:url|video_url|h_av|play_url)"\s*:\s*"(https?:[^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
+        val title = Regex(""""title"\s*:\s*"([^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
         if (video.isEmpty()) return ResolveResponse.err(404, "最右未找到视频地址")
         return ResolveResponse.ok(MediaData(type = "video", title = title, url = https(video)))
     }
@@ -524,15 +524,15 @@ object Parser {
                 mapOf("Origin" to "https://www.doubao.com", "Referer" to "https://www.doubao.com/")).body
         ) ?: return ResolveResponse.err(500, "豆包接口返回格式不正确")
         val s = r.toString()
-        val video = Regex(""""(?:main_url|video_url|url|play_url)"\s*:\s*"(https?:[^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
-        val cover = Regex(""""(?:cover|poster|image_url)"\s*:\s*"(https?:[^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
+        val video = Regex(""""(?:main_url|video_url|url|play_url)"\s*:\s*"(https?:[^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
+        val cover = Regex(""""(?:cover|poster|image_url)"\s*:\s*"(https?:[^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
         if (video.isEmpty()) return ResolveResponse.err(404, "豆包未返回视频地址")
         return ResolveResponse.ok(MediaData(type = "video", title = "豆包 AI 视频", cover = https(cover), url = https(video)))
     }
 
     private fun doubaoChat(url: String): ResolveResponse {
         val html = Net.get(url, htmlHeaders + mapOf("Referer" to "https://www.doubao.com/")).body
-        val args = Regex("""data-fn-args="([^"]+)"""").findAll(html)
+        val args = Regex("""data-fn-args="([^"]+)""").findAll(html)
             .map { it.groupValues[1].replace("&quot;", "\"").replace("&amp;", "&") }
             .mapNotNull { jsonOf(it) }.toList()
         val images = mutableListOf<String>()
@@ -570,9 +570,9 @@ object Parser {
             ).body
         ) ?: return ResolveResponse.err(500, "即梦接口返回格式不正确")
         val s = r.toString()
-        val video = Regex(""""(?:main_url|video_url|url|play_url)"\s*:\s*"(https?:[^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
-        val imgs = Regex(""""(?:image_url|cover)"\s*:\s*"(https?:[^"]+)"""").findAll(s).map { https(it.groupValues[1]) }.toList()
-        val title = Regex(""""(?:title|desc|description)"\s*:\s*"([^"]+)"""").find(s)?.groupValues?.get(1).orEmpty()
+        val video = Regex(""""(?:main_url|video_url|url|play_url)"\s*:\s*"(https?:[^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
+        val imgs = Regex(""""(?:image_url|cover)"\s*:\s*"(https?:[^"]+)""").findAll(s).map { https(it.groupValues[1]) }.toList()
+        val title = Regex(""""(?:title|desc|description)"\s*:\s*"([^"]+)""").find(s)?.groupValues?.get(1).orEmpty()
         if (video.isEmpty() && imgs.isEmpty()) return ResolveResponse.err(404, "即梦未返回媒体地址")
         return ResolveResponse.ok(
             MediaData(type = if (video.isEmpty()) "image" else "video", title = title, url = video.takeIf(String::isNotEmpty)?.let(::https), images = imgs)
