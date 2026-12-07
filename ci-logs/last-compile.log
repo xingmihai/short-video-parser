@@ -29,136 +29,58 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:javaPreCompileRelease
 > Task :app:parseReleaseLocalResources
-> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseRFile
 > Task :app:compileReleaseNavigationResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
-> Task :app:mergeReleaseResources
 > Task :app:processReleaseMainManifest
+> Task :app:mergeReleaseResources
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:compileReleaseKotlin
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:138:20 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:146:28 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:146:58 Unresolved reference 'Parser'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:148:34 Unresolved reference 'ok'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:148:113 Unresolved reference 'msg'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:62 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:64 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:65 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:66 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:69 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:70 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:71 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:9 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:10 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:25 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:27 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:30 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:31 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:45 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:46 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:36:5 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:39:35 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:41:30 Unresolved reference 'platformKey'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:42:42 Unresolved reference 'platformKey'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:52:68 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:98:42 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:101:20 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:217:33 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:217:33 Argument type mismatch: actual type is 'String', but 'Map<String, String>' was expected.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:267:34 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:267:34 Argument type mismatch: actual type is 'String', but 'Map<String, String>' was expected.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:405:66 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:480:44 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:481:15 Unresolved reference 'cookie'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:482:46 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:486:88 Unresolved reference 'homeCount'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:490:85 Unresolved reference 'cookie'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:534:33 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:534:33 Argument type mismatch: actual type is 'String', but 'Map<String, String>' was expected.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:584:41 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:591:28 Unresolved reference 'neteaseLevel'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:630:1 Syntax error: Expecting a top level declaration.
-
-> Task :app:compileReleaseKotlin FAILED
 > Task :app:processReleaseManifestForPackage
 > Task :app:mergeExtDexRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796658185345.json
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Contract.kt:171:17 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:dexBuilderRelease
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:processReleaseJavaRes
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796658537422.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/short-video-parser/short-video-parser/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'ParseOptions'.
-         Location: /home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt line 138
-
-* Try:
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
-	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
-	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
-	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:273)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:132)
-	at org.gradle.internal.Factories$1.create(Factories.java:30)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocksBlocking$0(DefaultWorkerLeaseService.java:412)
-	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocksBlocking(DefaultWorkerLeaseService.java:407)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:257)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:239)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$1(DefaultAsyncWorkTracker.java:128)
-	at org.gradle.internal.Factories$1.create(Factories.java:30)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:127)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:93)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:79)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:67)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
+BUILD SUCCESSFUL in 2m 44s
+48 actionable tasks: 48 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
 
 ===== 关键行 =====
 For more details see https://docs.gradle.org/9.7.1/release-notes.html
@@ -177,232 +99,130 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:javaPreCompileRelease
 > Task :app:parseReleaseLocalResources
-> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseRFile
 > Task :app:compileReleaseNavigationResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
-> Task :app:mergeReleaseResources
 > Task :app:processReleaseMainManifest
+> Task :app:mergeReleaseResources
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:compileReleaseKotlin
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:138:20 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:146:28 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:146:58 Unresolved reference 'Parser'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:148:34 Unresolved reference 'ok'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/MainActivity.kt:148:113 Unresolved reference 'msg'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:62 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:64 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:65 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:66 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:69 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:70 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:34:71 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:9 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:10 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:25 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:27 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:30 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:31 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:45 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:35:46 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:36:5 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:39:35 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:41:30 Unresolved reference 'platformKey'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:42:42 Unresolved reference 'platformKey'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:52:68 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:98:42 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:101:20 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:217:33 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:217:33 Argument type mismatch: actual type is 'String', but 'Map<String, String>' was expected.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:267:34 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:267:34 Argument type mismatch: actual type is 'String', but 'Map<String, String>' was expected.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:405:66 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:480:44 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:481:15 Unresolved reference 'cookie'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:482:46 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:486:88 Unresolved reference 'homeCount'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:490:85 Unresolved reference 'cookie'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:534:33 Unresolved reference 'htmlHeaders'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:534:33 Argument type mismatch: actual type is 'String', but 'Map<String, String>' was expected.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:584:41 Unresolved reference 'ParseOptions'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:591:28 Unresolved reference 'neteaseLevel'.
-e: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Parser.kt:630:1 Syntax error: Expecting a top level declaration.
-> Task :app:compileReleaseKotlin FAILED
 > Task :app:processReleaseManifestForPackage
 > Task :app:mergeExtDexRelease
-FAILURE: Build failed with an exception.
-* What went wrong:
-Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
-         Unresolved reference 'ParseOptions'.
-> Get more help at https://help.gradle.org.
-* Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Unresolved reference 'ParseOptions'.
+> Task :app:compileReleaseKotlin
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:dexBuilderRelease
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:processReleaseJavaRes
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
 
 ===== 末尾原文 =====
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:273)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:132)
-	at org.gradle.internal.Factories$1.create(Factories.java:30)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocksBlocking$0(DefaultWorkerLeaseService.java:412)
-	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocksBlocking(DefaultWorkerLeaseService.java:407)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:257)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:239)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$1(DefaultAsyncWorkTracker.java:128)
-	at org.gradle.internal.Factories$1.create(Factories.java:30)
-	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:127)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:93)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:79)
-	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:67)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
-	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
-	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
-	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
-	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
-	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
-	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
-	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
-	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
-	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
-	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
-	at org.gradle.internal.Try$Success.map(Try.java:170)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
-	at org.gradle.internal.Either$Left.fold(Either.java:116)
-	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
-	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
-	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
-	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
-	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
-	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
-	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
-	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
-	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
-	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
-	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
-	... 30 more
-Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Unresolved reference 'ParseOptions'.
-	at org.jetbrains.kotlin.gradle.plugin.diagnostics.DefaultCompilerDiagnosticsProblemsReporter.reportCompilerMessage(CompilerDiagnosticsProblemsReporter.kt:63)
-	at org.jetbrains.kotlin.compilerRunner.btapi.ProblemsApiCompilerMessageRenderer.replayTo(ProblemsApiCompilerMessageRenderer.kt:88)
-	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:251)
-	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
-	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
-	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
-	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
-	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
-	at org.gradle.internal.Factories$1.create(Factories.java:30)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
-	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
-	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
-	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
-	... 2 more
 
+Welcome to Gradle 9.7.1!
 
-BUILD FAILED in 2m 13s
-24 actionable tasks: 24 executed
+Here are the highlights of this release:
+ - Isolated Projects graduates to incubating
+ - Broader Configuration Cache compatibility
+ - Resilient Sync helps you fix broken builds
+ - More source locations in problem reports
+
+For more details see https://docs.gradle.org/9.7.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+[=========                              ] 25%                                   
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:packageReleaseResources
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:processReleaseNavigationResources
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseRFile
+> Task :app:compileReleaseNavigationResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:compileReleaseKotlin
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeExtDexRelease
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/short-video-parser/short-video-parser/app/src/main/java/io/github/svparser/Contract.kt:171:17 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:dexBuilderRelease
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:processReleaseJavaRes
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796658537422.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/short-video-parser/short-video-parser/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 44s
+48 actionable tasks: 48 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
