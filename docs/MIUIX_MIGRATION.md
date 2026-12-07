@@ -32,6 +32,7 @@
 - **不要用 `compose-bom`**：BOM 通过 `platform(...)` 把 Compose UI 钉到低版本（如 1.9.3），会静默降级 miuix 0.9.4 依赖的 CMP 1.12.0，表现为主题错乱或 NoSuchMethod。
 - 两个不存在的坐标：`org.jetbrains.compose.material:material-icons-extended`（最高 1.7.3）、`org.jetbrains.compose.ui:ui-test-manifest`（404）。
 - `miuix-blur` 的 Android 端要 minSdk 33，本分支不引入。
+- `miuix-*-android:0.9.4` 的 AAR metadata 强制 `compileSdk ≥ 37`（`checkReleaseAarMetadata` 会直接失败），与官方 `BuildConfig.COMPILE_SDK = 37` 一致；`targetSdk` 可独立设置，本分支同样取 37。CI 用 `scripts/prepare-sdk37.py` 归一预览版平台目录。
 
 ## 本分支的收敛措施
 

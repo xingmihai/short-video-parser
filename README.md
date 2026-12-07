@@ -18,7 +18,7 @@
 钉死 [miuix v0.9.4](https://github.com/compose-miuix-ui/miuix/tree/v0.9.4)，其官方 `gradle/libs.versions.toml` 给出：AGP 9.4.1 / Kotlin 2.4.20 / CMP 1.12.0 / Gradle 9.7.1。
 
 - 依赖只用 `-android` 后缀 AAR 坐标，不引 `miuix-blur`（需 minSdk 33）
-- `minSdk = 24`、`compileSdk = targetSdk = 36`
+- `minSdk = 24`、`compileSdk = targetSdk = 37`（**硬要求**：miuix 0.9.4 的 AAR metadata 要求依赖方 compileSdk ≥ 37，源仓库 `build-plugins/src/main/kotlin/BuildConfig.kt` 同样是 37；CI 用 `scripts/prepare-sdk37.py` 把预览平台包归一成 `platforms/android-37`）
 - **不使用 compose-bom**：BOM 的 `platform(...)` 会把 Compose UI 静默降到 1.9.x，与 miuix 0.9.4 依赖的 CMP 1.12.0 冲突
 - 版本号由 `APP_VERSION_CODE` / `APP_VERSION_NAME` 注入，源码不硬编码
 
