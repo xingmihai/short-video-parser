@@ -14,9 +14,10 @@ val hasReleaseKey = ksPath.isNotEmpty() && file(ksPath).exists()
 
 android {
     namespace = "io.github.svparser"
-    // AGP 9 的 compileSdk DSL（与 miuix example/android 同写法）
+    // AGP 9 的 compileSdk DSL（与 miuix example/android 同写法）。
+    // 37 是硬要求：miuix 0.9.4 的 AAR metadata 与官方 BuildConfig.COMPILE_SDK 均为 37。
     compileSdk {
-        version = release(36) {
+        version = release(37) {
             minorApiLevel = 0
         }
     }
@@ -24,7 +25,7 @@ android {
     defaultConfig {
         applicationId = "io.github.svparser"
         minSdk = 24          // miuix 0.9.4 基线；不引入需要 33 的 miuix-blur
-        targetSdk = 36
+        targetSdk = 37
         versionCode = ciVersionCode
         versionName = ciVersionName
     }

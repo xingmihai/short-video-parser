@@ -36,7 +36,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: 准备 Android SDK 36
+      - name: 准备 Android SDK 37
         run: |
           SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           mkdir -p "$SDK_ROOT/licenses"
@@ -46,8 +46,14 @@ jobs:
           if [ ! -x "$SDKMGR" ]; then SDKMGR="$(command -v sdkmanager || true)"; fi
           if [ -n "$SDKMGR" ] && [ -x "$SDKMGR" ]; then
             yes | "$SDKMGR" --licenses > /dev/null || true
-            "$SDKMGR" "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null || true
+            "$SDKMGR" "platform-tools" > /dev/null 2>&1 || true
+            for pkg in "platforms;android-37" "platforms;android-37.2-beta3" "platforms;android-37.1" \
+                       "build-tools;37.0.0" "build-tools;36.0.0"; do
+              "$SDKMGR" "$pkg" > /dev/null 2>&1 || true
+            done
           fi
+          # miuix 0.9.4 的 AAR metadata 要求 compileSdk >= 37；预览平台包名需归一
+          python3 scripts/prepare-sdk37.py "$SDK_ROOT"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
 
       - name: Gradle 9.7.1
