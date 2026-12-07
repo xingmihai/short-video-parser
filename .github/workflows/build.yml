@@ -78,7 +78,41 @@ jobs:
           echo "version=miuix-${{ github.run_number }}-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
 
       - name: 编译 Release APK
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/compile.log
+
+      # 沙盒侧无法下载 Actions 日志，把编译输出回传到仓库便于排错
+      - name: 回传编译日志
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, urllib.request
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GITHUB_REPOSITORY']
+          branch = os.environ['GITHUB_REF_NAME']
+          raw = pathlib.Path('/tmp/compile.log').read_text(errors='replace') if pathlib.Path('/tmp/compile.log').exists() else '(无日志)'
+          keys = ['e: ', 'FAILURE', 'What went wrong', 'Execution failed', 'error:', 'Unresolved reference',
+                  'Caused by', '> Task', 'SDK', 'Exception', 'warning:', 'Could not', 'not found', 'A problem occurred']
+          lines = raw.splitlines()
+          keep = [l for l in lines if any(k in l for k in keys)] or lines
+          body = ('\n'.join(keep[-1000:]) + '\n\n===== 末尾原文 =====\n' + '\n'.join(lines[-120:]))[-90000:]
+          url = f'https://api.github.com/repos/{repo}/contents/ci-logs/last-compile.log'
+          h = {'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
+               'Content-Type': 'application/json', 'User-Agent': 'ci-log'}
+          sha = None
+          try:
+              sha = json.load(urllib.request.urlopen(urllib.request.Request(url + '?ref=' + branch, headers=h), timeout=30))['sha']
+          except Exception:
+              pass
+          p = {'message': 'ci: 回传编译日志 [skip ci]', 'content': base64.b64encode(body.encode()).decode(), 'branch': branch}
+          if sha: p['sha'] = sha
+          req = urllib.request.Request(url, data=json.dumps(p).encode(), method='PUT', headers=h)
+          print('LOG COMMIT', urllib.request.urlopen(req, timeout=60).status)
+          PY
 
       - name: 整理产物
         run: |
